@@ -1,0 +1,575 @@
+/* Animation Styles */
+
+/* Typing Animation for Hero Tagline */
+.typing-animation {
+  overflow: hidden;
+  border-right: 2px solid var(--color-accent-cyan);
+  white-space: nowrap;
+  animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--color-accent-cyan);
+  }
+}
+
+/* Fade-in animations for hero content */
+.hero-content > * {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.profile-image {
+  animation-delay: 0.2s;
+}
+
+.hero-name {
+  animation-delay: 0.4s;
+}
+
+.hero-title {
+  animation-delay: 0.6s;
+}
+
+.hero-tagline {
+  animation-delay: 0.8s;
+}
+
+.hero-buttons {
+  animation-delay: 1s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover animations */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+/* Profile image hover effect */
+.profile-image {
+  transition: all var(--transition-duration) ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+}
+
+/* Smooth transitions for all interactive elements */
+.nav-link,
+.btn,
+.profile-image {
+  transition: all var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Pulse animation for call-to-action buttons */
+.btn-primary {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+.btn-primary:hover {
+  animation: none;
+}
+
+/* Responsive adjustments for animations */
+@media (max-width: 767px) {
+  .typing-animation {
+    animation: typing 2.5s steps(30, end), blink-caret 0.75s step-end infinite;
+  }
+  
+  .hero-content > * {
+    animation-duration: 0.6s;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .typing-animation {
+    animation: none;
+    border-right: none;
+  }
+  
+  .hero-content > * {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .btn-primary {
+    animation: none;
+  }
+  
+  .btn,
+  .profile-image,
+  .nav-link {
+    transition: none;
+  }
+}
+
+/* Skills Section Animations */
+.skill-category {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.skill-category.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-category:nth-child(1) { animation-delay: 0.1s; }
+.skill-category:nth-child(2) { animation-delay: 0.2s; }
+.skill-category:nth-child(3) { animation-delay: 0.3s; }
+.skill-category:nth-child(4) { animation-delay: 0.4s; }
+
+/* Skill item stagger animation */
+.skill-item {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.4s ease-out;
+}
+
+.skill-category.animate .skill-item {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.skill-category.animate .skill-item:nth-child(1) { transition-delay: 0.1s; }
+.skill-category.animate .skill-item:nth-child(2) { transition-delay: 0.2s; }
+.skill-category.animate .skill-item:nth-child(3) { transition-delay: 0.3s; }
+.skill-category.animate .skill-item:nth-child(4) { transition-delay: 0.4s; }
+
+/* Icon bounce animation on hover */
+@keyframes iconBounce {
+  0%, 20%, 60%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-5px) scale(1.1);
+  }
+  80% {
+    transform: translateY(-2px) scale(1.05);
+  }
+}
+
+.skill-item:hover .skill-icon {
+  animation: iconBounce 0.6s ease;
+}
+
+/* Reduced motion for skills section */
+@media (prefers-reduced-motion: reduce) {
+  .skill-category {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .skill-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .skill-item:hover .skill-icon {
+    animation: none;
+  }
+}/* P
+rojects Section Animations */
+.project-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.project-card.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card:nth-child(1) { animation-delay: 0.1s; }
+.project-card:nth-child(2) { animation-delay: 0.2s; }
+.project-card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Tech tag stagger animation */
+.tech-tag {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease-out;
+}
+
+.project-card.animate .tech-tag {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.project-card.animate .tech-tag:nth-child(1) { transition-delay: 0.1s; }
+.project-card.animate .tech-tag:nth-child(2) { transition-delay: 0.2s; }
+.project-card.animate .tech-tag:nth-child(3) { transition-delay: 0.3s; }
+.project-card.animate .tech-tag:nth-child(4) { transition-delay: 0.4s; }
+.project-card.animate .tech-tag:nth-child(5) { transition-delay: 0.5s; }
+
+/* Project card shimmer effect */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.project-card:hover::after {
+  left: 100%;
+}
+
+/* Project title color transition */
+.project-title {
+  transition: color var(--transition-duration) ease;
+}
+
+/* Project description fade effect */
+.project-description {
+  transition: color var(--transition-duration) ease;
+}
+
+/* Duration badge pulse on hover */
+.project-duration {
+  transition: all var(--transition-duration) ease;
+}
+
+.project-card:hover .project-duration {
+  background-color: rgba(6, 182, 212, 0.2);
+  border-color: var(--color-accent-cyan);
+  transform: scale(1.05);
+}
+
+/* Role indicator animation */
+.project-role {
+  position: relative;
+  transition: all var(--transition-duration) ease;
+}
+
+.project-role::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-accent-blue);
+  transition: all var(--transition-duration) ease;
+}
+
+.project-card:hover .project-role::before {
+  background-color: var(--color-accent-cyan);
+  width: 4px;
+}
+
+/* Reduced motion for projects section */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .tech-tag {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .project-card::after {
+    display: none;
+  }
+  
+  .project-card:hover .project-duration {
+    transform: none;
+  }
+}
+
+/* Timeline Section Animations */
+.timeline-item {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item.animate-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-item:nth-child(1) { transition-delay: 0.1s; }
+.timeline-item:nth-child(2) { transition-delay: 0.2s; }
+.timeline-item:nth-child(3) { transition-delay: 0.3s; }
+
+/* Timeline responsibilities stagger animation */
+.timeline-responsibilities li {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item.animate-in .timeline-responsibilities li {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(1) { transition-delay: 0.3s; }
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(2) { transition-delay: 0.4s; }
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(3) { transition-delay: 0.5s; }
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(4) { transition-delay: 0.6s; }
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(5) { transition-delay: 0.7s; }
+.timeline-item.animate-in .timeline-responsibilities li:nth-child(6) { transition-delay: 0.8s; }
+
+/* Timeline marker pulse animation */
+.timeline-marker {
+  animation: markerPulse 2s infinite;
+}
+
+@keyframes markerPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+/* Contact Section Animations */
+.contact-item {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-item.animate-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.contact-item:nth-child(1) { transition-delay: 0.1s; }
+.contact-item:nth-child(2) { transition-delay: 0.2s; }
+.contact-item:nth-child(3) { transition-delay: 0.3s; }
+
+/* Contact icon bounce animation */
+@keyframes contactIconBounce {
+  0%, 20%, 60%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-3px) scale(1.1);
+  }
+  80% {
+    transform: translateY(-1px) scale(1.05);
+  }
+}
+
+.contact-item:hover .contact-icon {
+  animation: contactIconBounce 0.6s ease;
+}
+
+/* Social links animations */
+.social-link,
+.footer-social-link {
+  transition: all var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-link:hover,
+.footer-social-link:hover {
+  transform: translateY(-5px) scale(1.1) rotate(10deg);
+}
+
+/* Ripple effect for buttons */
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Floating animation for profile image */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.profile-image {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse animation for skill items */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Section fade-in animations */
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger section animations */
+#hero { transition-delay: 0s; }
+#about { transition-delay: 0.1s; }
+#skills { transition-delay: 0.2s; }
+#projects { transition-delay: 0.3s; }
+#experience { transition-delay: 0.4s; }
+#education { transition-delay: 0.5s; }
+#contact { transition-delay: 0.6s; }
+
+/* Enhanced skill category animations */
+.skill-category {
+  opacity: 0;
+  transform: translateY(50px) scale(0.9);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skill-category.animate-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Enhanced project card animations */
+.project-card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tech tag animations */
+.tech-tag {
+  opacity: 0;
+  transform: translateY(20px) scale(0.8);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card.animate-in .tech-tag {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Parallax effect for hero section */
+.hero-section {
+  transition: transform 0.1s ease-out;
+}
+
+/* Reduced motion preferences for all new animations */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-item,
+  .contact-item,
+  section,
+  .skill-category,
+  .project-card,
+  .tech-tag {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .timeline-responsibilities li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  
+  .timeline-marker {
+    animation: none;
+  }
+  
+  .contact-item:hover .contact-icon {
+    animation: none;
+  }
+  
+  .social-link:hover,
+  .footer-social-link:hover {
+    transform: none;
+  }
+  
+  .profile-image {
+    animation: none;
+  }
+  
+  .hero-section {
+    transform: none !important;
+  }
+}
